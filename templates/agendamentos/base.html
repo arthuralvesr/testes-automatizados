@@ -1,0 +1,25 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Agenda Medica{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'agendamentos/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'home' %}">Agenda Medica</a>
+        <nav>
+            <a href="{% url 'consulta_list' %}">Consultas</a>
+            <a href="{% url 'paciente_list' %}">Pacientes</a>
+            <a href="{% url 'medico_list' %}">Medicos</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{% static 'agendamentos/masks.js' %}"></script>
+</body>
+</html>

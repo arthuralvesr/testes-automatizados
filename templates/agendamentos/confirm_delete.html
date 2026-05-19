@@ -1,0 +1,21 @@
+{% extends "agendamentos/base.html" %}
+
+{% block title %}Excluir | Agenda Medica{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>Excluir registro</h1>
+        <p>Confirme a exclusao de "{{ object }}".</p>
+    </div>
+</section>
+
+<form class="form-panel" method="post">
+    {% csrf_token %}
+    <p>Essa acao nao pode ser desfeita.</p>
+    <div class="form-actions">
+        <button class="button danger" type="submit">Excluir</button>
+        <a class="button" href="javascript:history.back()">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

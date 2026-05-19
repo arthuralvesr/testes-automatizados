@@ -1,0 +1,33 @@
+{% extends "agendamentos/base.html" %}
+
+{% block title %}Inicio | Agenda Medica{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>Agenda de consultas</h1>
+        <p>Cadastre pacientes, medicos e consultas sem sobrepor horarios.</p>
+    </div>
+    <a class="button primary" href="{% url 'consulta_create' %}">Nova consulta</a>
+</section>
+
+<section class="actions-grid">
+    <a class="action-card" href="{% url 'paciente_create' %}">
+        <strong>Novo paciente</strong>
+        <span>Registrar dados do paciente.</span>
+    </a>
+    <a class="action-card" href="{% url 'medico_create' %}">
+        <strong>Novo medico</strong>
+        <span>Registrar medico e especialidade.</span>
+    </a>
+    <a class="action-card" href="{% url 'consulta_list' %}">
+        <strong>Ver consultas</strong>
+        <span>Acompanhar agenda completa.</span>
+    </a>
+</section>
+
+<section class="content-section">
+    <h2>Proximas consultas</h2>
+    {% include "agendamentos/partials/consulta_table.html" %}
+</section>
+{% endblock %}

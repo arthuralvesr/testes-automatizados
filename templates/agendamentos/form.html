@@ -1,0 +1,35 @@
+{% extends "agendamentos/base.html" %}
+
+{% block title %}Formulario | Agenda Medica{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>{% if object %}Editar{% else %}Cadastrar{% endif %}</h1>
+        <p>Preencha os campos abaixo e salve o registro.</p>
+    </div>
+</section>
+
+<form class="form-panel" method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    {% for field in form %}
+        <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div class="field-error">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <div class="form-actions">
+        <button class="button primary" type="submit">Salvar</button>
+        <a class="button" href="javascript:history.back()">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

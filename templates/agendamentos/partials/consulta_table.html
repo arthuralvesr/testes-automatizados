@@ -1,0 +1,33 @@
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Horario</th>
+                <th>Paciente</th>
+                <th>Medico</th>
+                <th>Motivo</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for consulta in consultas %}
+                <tr>
+                    <td>{{ consulta.data|date:"d/m/Y" }}</td>
+                    <td>{{ consulta.hora_inicio|time:"H:i" }} - {{ consulta.hora_fim|time:"H:i" }}</td>
+                    <td>{{ consulta.paciente.nome }}</td>
+                    <td>{{ consulta.medico.nome }}</td>
+                    <td>{{ consulta.motivo }}</td>
+                    <td><span class="status">{{ consulta.get_status_display }}</span></td>
+                    <td class="row-actions">
+                        <a href="{% url 'consulta_update' consulta.pk %}">Editar</a>
+                        <a href="{% url 'consulta_delete' consulta.pk %}">Excluir</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="7">Nenhuma consulta cadastrada.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

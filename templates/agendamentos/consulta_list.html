@@ -1,0 +1,15 @@
+{% extends "agendamentos/base.html" %}
+
+{% block title %}Consultas | Agenda Medica{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>Consultas</h1>
+        <p>Controle a agenda sem conflitos de horario.</p>
+    </div>
+    <a class="button primary" href="{% url 'consulta_create' %}">Nova consulta</a>
+</section>
+
+{% include "agendamentos/partials/consulta_table.html" %}
+{% endblock %}

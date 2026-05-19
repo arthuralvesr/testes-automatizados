@@ -1,0 +1,43 @@
+{% extends "agendamentos/base.html" %}
+
+{% block title %}Medicos | Agenda Medica{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>Medicos</h1>
+        <p>Gerencie os medicos cadastrados.</p>
+    </div>
+    <a class="button primary" href="{% url 'medico_create' %}">Novo medico</a>
+</section>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>CRM</th>
+                <th>Especialidade</th>
+                <th>Telefone</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for medico in medicos %}
+                <tr>
+                    <td>{{ medico.nome }}</td>
+                    <td>{{ medico.crm }}</td>
+                    <td>{{ medico.especialidade }}</td>
+                    <td>{{ medico.telefone|default:"-" }}</td>
+                    <td class="row-actions">
+                        <a href="{% url 'medico_update' medico.pk %}">Editar</a>
+                        <a href="{% url 'medico_delete' medico.pk %}">Excluir</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">Nenhum medico cadastrado.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
